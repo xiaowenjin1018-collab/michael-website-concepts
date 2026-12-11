@@ -123,6 +123,10 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04 .mast .cat .row span{font-size:13px;color:var(--ink)}
 .e04 .mast .cat .row i{margin-left:auto;font-style:normal;color:var(--clay)}
 .e04 .mast .cat .ft{padding:14px 20px;font:600 10px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a7d6f}
+.e04 .mast .mstrip{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:3vh}
+.e04 .mast .mstrip .mi{position:relative;height:118px;background-size:cover;background-position:center;cursor:pointer;overflow:hidden;transition:filter .25s}
+.e04 .mast .mstrip .mi:hover{filter:brightness(.9)}
+.e04 .mast .mstrip .mi::after{content:attr(data-no);position:absolute;left:0;bottom:0;background:var(--clay);color:#fff;font:600 9px/1 'Open Sans',sans-serif;letter-spacing:.08em;padding:7px 9px}
 .e04 .ticker{background:var(--ink);color:#fff;padding:14px 7vw;font:600 10px/1.6 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .e04 .ticker em{color:var(--clay);font-style:normal}
 .e04 .lede{text-align:center;padding:66px 7vw 44px}
@@ -172,7 +176,8 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .nav{padding:16px 20px}
 .e04 .slice,.e04 .slice.flip,.e04 .prow{grid-template-columns:1fr}
 .e04 .slice.flip .txt{order:0}.e04 .slice.flip .ph{order:0}
-.e04 .mast{grid-template-columns:1fr;gap:36px}
+.e04 .mast{grid-template-columns:1fr;gap:24px}
+.e04 .mast .mstrip{grid-template-columns:repeat(3,1fr)}
 .e04 .plist{grid-template-columns:1fr}
 .e04 .idxgrid{columns:2}
 }
@@ -350,6 +355,14 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
       <div class="row"><b>10</b><span>Entry &amp; garage doors</span><i>→</i></div>
       <div class="row"><b>15</b><span>Lighting &amp; furniture</span><i>→</i></div>
       <div class="ft">Full index — sixteen lines ↓</div>
+    </div>
+    <div class="mstrip">
+      <div class="mi bi-tiles-indoor" data-no="01" data-t="Tiles — indoor"></div>
+      <div class="mi bi-stone" data-no="04" data-t="Natural stone"></div>
+      <div class="mi bi-joinery" data-no="05" data-t="Custom joinery"></div>
+      <div class="mi bi-bathtub-stone" data-no="08" data-t="Bathtubs & sauna"></div>
+      <div class="mi bi-entry-door" data-no="10" data-t="Entry & garage doors"></div>
+      <div class="mi bi-lighting" data-no="15" data-t="Lighting & furniture"></div>
     </div>
   </div>
   <div class="facts">

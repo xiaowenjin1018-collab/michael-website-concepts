@@ -181,6 +181,10 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .hdot:hover{transform:scale(1.08)}
 .hdot.sm{width:28px;height:28px;font-size:11px;border-width:2px}
 .hdot.sm::after{inset:-7px}
+/* 01 播放点 — 适配方案01深蓝+绿静奢调性，替代沿用来的橙色点 */
+.e01 .hdot{width:46px;height:46px;font-size:17px;background:rgba(0,23,56,.82);border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 14px rgba(0,23,56,.35)}
+.e01 .hdot::after{border-color:rgba(255,255,255,.5);inset:-9px}
+.e01 .hdot:hover{background:var(--green);border-color:var(--green);color:var(--navy);transform:scale(1.08)}
 .e02 .citem .ph{position:relative}
 /* ===== 04 three-number overview ===== */
 .e04 .facts{display:grid;grid-template-columns:repeat(3,1fr);padding:44px 7vw 20px}

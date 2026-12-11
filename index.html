@@ -144,10 +144,11 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04 .projects{padding:0 7vw 80px}
 .e04 .projects .tag{color:var(--green)}
 .e04 .projects h2{font-size:clamp(24px,3vw,38px);margin:14px 0 26px}
-.e04 .prow{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;border-top:1px solid #d7d3c9;padding:22px 0;cursor:pointer}
-.e04 .prow .ph{height:220px;background-size:cover;background-position:center}
-.e04 .prow h3{font-size:24px}
-.e04 .prow p{font-size:13px;color:#676c66;line-height:1.7;margin:10px 0 14px}
+.e04 .plist{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px}
+.e04 .prow{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border-top:1px solid #d7d3c9;padding:20px 0;cursor:pointer}
+.e04 .prow .ph{height:150px;background-size:cover;background-position:center}
+.e04 .prow h3{font-size:20px}
+.e04 .prow p{font-size:12px;color:#676c66;line-height:1.7;margin:10px 0 14px}
 .e04 .prow .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--green);padding-bottom:6px}
 .e04 .film{min-height:64vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;color:#fff;text-align:center;padding:50px 20px}
 .e04 .film::before{content:"";position:absolute;inset:0;background:rgba(0,23,56,.62)}
@@ -167,6 +168,7 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04 .slice.flip .txt{order:0}.e04 .slice.flip .ph{order:0}
 .e04 .mast{grid-template-columns:1fr;gap:36px}
 .e04 .mast .ph{height:38vh}
+.e04 .plist{grid-template-columns:1fr}
 .e04 .idxgrid{columns:2}
 }
 
@@ -336,9 +338,9 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
     <div class="ph bi-stone" ></div>
   </div>
   <div class="facts">
-    <div><b>03</b><span>Project examples</span></div>
+    <div><b>06</b><span>Project examples</span></div>
     <div><b>16</b><span>Material lines</span></div>
-    <div><b>03</b><span>City settings</span></div>
+    <div><b>06</b><span>City settings</span></div>
   </div>
   <div class="ticker">01 — 16&nbsp;&nbsp;/&nbsp;&nbsp;TILES · STONE · JOINERY · WALL PANELS · BATHTUBS · SAUNA · DOORS · SCREENS · PERGOLAS · LIGHTING · FURNITURE&nbsp;&nbsp;<em>/ CHINA TO AUSTRALIA</em></div>
   <div class="lede"><div class="tag">The collection</div><h2>Specify by material. Verify by project.</h2><p>A quiet index for builders and designers who need to find the right surface fast — then see proof it was made properly.</p></div>
@@ -364,9 +366,15 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 
   <div class="projects">
     <div class="tag">Our projects</div><h2>Project examples.</h2>
-    <div class="prow" data-t="Project — Residential example, Sydney"><div class="ph bi-project-residential" ></div><div><h3>Residential example, Sydney</h3><p>Stone, joinery and large-format tiles shown in a residential setting.</p><span class="open">Open the project →</span></div></div>
-    <div class="prow" data-t="Project — Apartment example, Melbourne"><div class="ph bi-project-apartment" ></div><div><h3>Apartment example, Melbourne</h3><p>Doors, wall panels and lighting shown across a multi-unit development.</p><span class="open">Open the project →</span></div></div>
-    <div class="prow" data-t="Project — Hospitality example, Brisbane"><div class="ph bi-project-hotel" ></div><div><h3>Hospitality example, Brisbane</h3><p>Bathtubs, sauna and furniture for a boutique hospitality fit-out.</p><span class="open">Open the project →</span></div></div>
+    <div class="plist">
+      <div class="prow" data-t="Project — Residential example, Sydney"><div class="ph bi-project-residential" ></div><div><h3>Residential example, Sydney</h3><p>Stone, joinery and large-format tiles shown in a residential setting.</p><span class="open">Open the project →</span></div></div>
+      <div class="prow" data-t="Project — Apartment example, Melbourne"><div class="ph bi-project-apartment" ></div><div><h3>Apartment example, Melbourne</h3><p>Doors, wall panels and lighting shown across a multi-unit development.</p><span class="open">Open the project →</span></div></div>
+      <div class="prow" data-t="Project — Hospitality example, Brisbane"><div class="ph bi-project-hotel" ></div><div><h3>Hospitality example, Brisbane</h3><p>Bathtubs, sauna and furniture for a boutique hospitality fit-out.</p><span class="open">Open the project →</span></div></div>
+      <div class="prow" data-t="Project — Coastal house example, Perth"><div class="ph bi-tiles-outdoor" ></div><div><h3>Coastal house example, Perth</h3><p>Natural stone and feature surfaces in a light-filled coastal setting.</p><span class="open">Open the project →</span></div></div>
+      <div class="prow" data-t="Project — Fit-out example, Adelaide"><div class="ph bi-video-cover" ></div><div><h3>Fit-out example, Adelaide</h3><p>Custom joinery and wall panels in a commercial interior fit-out.</p><span class="open">Open the project →</span></div></div>
+      <div class="prow" data-t="Project — Apartment example, Canberra"><div class="ph bi-hero-living" ></div><div><h3>Apartment example, Canberra</h3><p>Designer lighting and furniture finishing a compact city apartment.</p><span class="open">Open the project →</span></div></div>
+    </div>
+  </div>
     </div>
   </div>
 

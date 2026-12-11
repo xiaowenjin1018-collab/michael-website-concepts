@@ -111,11 +111,12 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04{background:var(--paper);color:var(--ink)}
 .e04 .nav{border-bottom:1px solid #d7d3c9}
 .e04 .nav .brand,.e04 .nav .links span{color:var(--ink)}
-.e04 .mast{min-height:56vh;display:flex;align-items:flex-end;padding:0 7vw 7vh;color:var(--ink)}
-.e04 .mast .in{max-width:760px}
+.e04 .mast{min-height:82vh;display:flex;align-items:flex-end;padding:0 7vw 8vh;color:#fff}
+.e04 .mast::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,23,56,.88),rgba(0,23,56,.22) 78%)}
+.e04 .mast .in{position:relative;z-index:2;max-width:760px}
 .e04 .mast .tag{color:var(--green)}
 .e04 .mast h1{font-size:clamp(40px,6vw,82px);line-height:1;letter-spacing:-.03em;margin:18px 0}
-.e04 .mast p{font-size:15px;line-height:1.7;color:#5c6260;max-width:520px}
+.e04 .mast p{font-size:15px;line-height:1.7;opacity:.9;max-width:520px}
 .e04 .ticker{background:var(--ink);color:#fff;padding:14px 7vw;font:600 10px/1.6 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .e04 .ticker em{color:var(--green);font-style:normal}
 .e04 .lede{text-align:center;padding:66px 7vw 44px}
@@ -326,7 +327,7 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 <!-- ==================== 04 MATERIAL INDEX ==================== -->
 <section class="view e04" id="v04">
   <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Index</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
-  <div class="mast light">
+  <div class="bleed mast bi-hero-living" >
     <div class="in"><div class="tag">Materials from China · Built for Australia</div><h1>Everything,<br>by number.</h1><p>Sixteen material lines, one indexed collection. Every entry shows a finished surface — open any one to see how it would be made.</p></div>
   </div>
   <div class="facts">

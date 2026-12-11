@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael — Australian Projects, Made in China</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Open Sans',Arial,Helvetica,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+
+/* direction selector — client facing */
+.switcher{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 18px;background:#0d1116;border-bottom:1px solid #232c36;padding:9px 16px}
+.switcher .lead{width:100%;text-align:center;color:#c9d2dc;font:400 10px/1 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px}
+.switcher .lead b{color:#fff;font:600 12px/1 'Raleway',sans-serif;letter-spacing:.3em;margin-right:14px}
+.switcher button{border:1px solid #3a4450;border-radius:2px;background:transparent;color:#aab6c4;font:500 10px/1 'Open Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;cursor:pointer;margin:3px 0;transition:.2s}
+.switcher button:hover{border-color:#7bb380;color:#fff}
+.switcher button.on{color:#001738;background:#7bb380;border-color:#7bb380;font-weight:600}
+.view{display:none}
+.view.on{display:block}
+
+/* shared */
+.bleed{position:relative;background-size:cover;background-position:center;overflow:hidden}
+.btn{display:inline-block;border:1px solid currentColor;text-decoration:none;font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;cursor:pointer;background:transparent;color:inherit;transition:.2s}
+.btn:hover{background:#7bb380;border-color:#7bb380;color:#001738}
+.tag{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500;margin:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 34px}
+.nav .brand{font:700 19px/1 'Raleway',sans-serif;letter-spacing:.3em}
+.nav .links{display:flex;gap:26px;flex-wrap:wrap}
+.nav .links span{font:500 11px/1 'Open Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;opacity:.85}
+.nav .links span:hover{opacity:1}
+
+/* ================= 01 EDITORIAL ================= */
+#v01{--navy:#001738;--green:#7bb380}
+.e01 .nav{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+.e01 .hero{min-height:88vh;display:flex;align-items:flex-end;padding:0 0 9vh 7vw}
+.e01 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,23,56,.86) 0%,rgba(0,23,56,.55) 42%,rgba(0,23,56,.05) 78%)}
+.e01 .hero .in{position:relative;z-index:2;max-width:620px;color:#fff}
+.e01 .hero .tag{color:var(--green);margin-bottom:20px}
+.e01 .hero h1{font-size:clamp(38px,5.4vw,74px);line-height:1.02;letter-spacing:-.02em}
+.e01 .hero p{font-size:15px;line-height:1.7;opacity:.88;max-width:470px;margin:24px 0 30px}
+.e01 .statement{background:#fff;color:var(--navy);padding:70px 7vw;text-align:center}
+.e01 .statement .tag{color:var(--green)}
+.e01 .statement h2{font-size:clamp(24px,3vw,40px);line-height:1.3;margin-top:18px;max-width:820px;margin-left:auto;margin-right:auto}
+.e01 .band{min-height:66vh;display:flex;align-items:center;padding:0 7vw}
+.e01 .band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,23,56,.82),rgba(0,23,56,.15) 65%)}
+.e01 .band.right{justify-content:flex-end}
+.e01 .band.right::before{background:linear-gradient(270deg,rgba(0,23,56,.82),rgba(0,23,56,.15) 65%)}
+.e01 .band .in{position:relative;z-index:2;color:#fff;max-width:440px}
+.e01 .band .tag{color:var(--green)}
+.e01 .band h2{font-size:clamp(30px,4vw,54px);line-height:1.08;margin:16px 0}
+.e01 .band p{font-size:14px;line-height:1.7;opacity:.88;margin:0 0 26px}
+.e01 .band .open{display:inline-block;font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green);cursor:pointer;border-bottom:1px solid var(--green);padding-bottom:6px}
+.e01 .projects{background:#f5f6f4;color:var(--navy);padding:80px 7vw 90px}
+.e01 .projects > .tag{color:var(--green)}
+.e01 .projects h2{font-size:clamp(28px,3.4vw,46px);margin:14px 0 40px}
+.e01 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.e01 .pcard{cursor:pointer}
+.e01 .pcard .ph{aspect-ratio:4/3;background-size:cover;background-position:center;transition:transform .5s}
+.e01 .pcard:hover .ph{transform:scale(1.03)}
+.e01 .pcard h3{font-size:20px;margin-top:16px}
+.e01 .pcard span{font-size:12px;color:#6b7480;letter-spacing:.04em}
+.e01 .film{min-height:70vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#fff;gap:24px;padding:60px 20px}
+.e01 .film::before{content:"";position:absolute;inset:0;background:rgba(0,23,56,.55)}
+.e01 .film .in{position:relative;z-index:2}
+.e01 .film h2{font-size:clamp(28px,3.6vw,50px)}
+.e01 .film p{font-size:14px;opacity:.85;max-width:520px;margin:16px auto 24px}
+.play{width:74px;height:74px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;margin:0 auto;transition:.2s}
+.play:hover{background:#7bb380;border-color:#7bb380;color:#001738}
+.e01 footer{background:var(--navy);color:#c8d2de;padding:56px 7vw;font-size:12px;line-height:1.9}
+.e01 footer b{color:#fff;letter-spacing:.2em;font-family:'Raleway'}
+
+/* ================= 02 GALLERY ================= */
+#v02{--ink:#1b1b19;--gold:#a98b5d;--paper:#f7f5f0}
+.e02{background:var(--paper);color:var(--ink)}
+.e02 .nav{border-bottom:1px solid #e3ded4}
+.e02 .nav .brand{color:var(--ink)}
+.e02 .nav .links span{color:var(--ink)}
+.e02 .intro{text-align:center;padding:86px 7vw 64px}
+.e02 .intro .tag{color:var(--gold)}
+.e02 .intro h1{font-size:clamp(36px,5vw,68px);line-height:1.08;letter-spacing:-.02em;max-width:900px;margin:18px auto 0}
+.e02 .intro p{font-size:15px;color:#6b6a64;max-width:560px;margin:22px auto 0;line-height:1.7}
+.e02 .lead{aspect-ratio:21/8;background-size:cover;background-position:center}
+.e02 .collections{padding:80px 7vw}
+.e02 .collections > .tag{color:var(--gold)}
+.e02 .collections h2{font-size:clamp(28px,3.4vw,44px);margin:14px 0 42px}
+.e02 .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 30px}
+.e02 .citem{cursor:pointer}
+.e02 .citem .ph{aspect-ratio:4/3;background-size:cover;background-position:center;transition:filter .3s}
+.e02 .citem:hover .ph{filter:brightness(.92)}
+.e02 .citem h3{font-size:22px;margin-top:16px}
+.e02 .citem p{font-size:13px;color:#7a7972;margin-top:5px}
+.e02 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 7vw 90px}
+.e02 .pcard{cursor:pointer}
+.e02 .pcard .ph{aspect-ratio:3/2;background-size:cover;background-position:center}
+.e02 .pcard h3{font-size:18px;margin-top:14px}
+.e02 .pcard span{font-size:12px;color:#7a7972}
+.e02 .film{aspect-ratio:21/8;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;position:relative}
+.e02 .film::before{content:"";position:absolute;inset:0;background:rgba(27,27,25,.5)}
+.e02 .film .in{position:relative;z-index:2;text-align:center}
+.e02 .film h2{font-size:clamp(26px,3.2vw,42px)}
+.e02 footer{border-top:1px solid #e3ded4;margin-top:80px;padding:46px 7vw;font-size:12px;color:#7a7972;line-height:1.8}
+.e02 footer b{color:var(--ink);letter-spacing:.2em;font-family:'Raleway'}
+
+/* ================= 03 IMMERSIVE ================= */
+#v03{background:#0b0d0c;color:#fff}
+.e03 .nav{position:absolute;top:0;left:0;right:0;z-index:5}
+.e03 .nav .brand,.e03 .nav .links span{color:#fff}
+.e03 .scene{min-height:100vh;display:flex;align-items:flex-end;padding:0 6vw 8vh;position:relative}
+.e03 .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.15) 55%)}
+.e03 .scene .in{position:relative;z-index:2;max-width:720px}
+.e03 .scene .tag{color:#d97b4a}
+.e03 .scene h1,.e03 .scene h2{font-size:clamp(34px,5vw,68px);line-height:1.05;margin:16px 0}
+.e03 .scene p{font-size:14px;opacity:.8;max-width:480px;line-height:1.7}
+.e03 .scene .cue{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d97b4a;cursor:pointer;border:1px solid #d97b4a;padding:13px 20px}
+.e03 .scene .cue:hover{background:#d97b4a;color:#0b0d0c}
+.e03 .hot{position:absolute;z-index:3;width:34px;height:34px;border-radius:50%;background:#d97b4a;color:#0b0d0c;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;border:3px solid rgba(255,255,255,.7)}
+.e03 .hot::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(217,123,74,.7);border-radius:50%}
+.e03 .h1{left:58%;top:38%}.e03 .h2{left:33%;top:55%}.e03 .h3{left:70%;top:62%}
+.e03 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#1a1d1a}
+.e03 .strip .cell{aspect-ratio:4/3;background-size:cover;background-position:center;cursor:pointer;position:relative}
+.e03 .strip .cell span{position:absolute;left:14px;bottom:12px;font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.e03 footer{padding:60px 6vw;font-size:12px;color:#8b958c;line-height:1.9}
+.e03 footer b{color:#fff;letter-spacing:.2em;font-family:'Raleway'}
+
+
+/* ================= 04 MATERIAL INDEX ================= */
+#v04{--ink:#001738;--paper:#eeece7;--green:#7bb380}
+.e04{background:var(--paper);color:var(--ink)}
+.e04 .nav{border-bottom:1px solid #d7d3c9}
+.e04 .nav .brand,.e04 .nav .links span{color:var(--ink)}
+.e04 .mast{min-height:82vh;display:flex;align-items:flex-end;padding:0 7vw 8vh;color:#fff}
+.e04 .mast::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,23,56,.88),rgba(0,23,56,.22) 78%)}
+.e04 .mast .in{position:relative;z-index:2;max-width:760px}
+.e04 .mast .tag{color:var(--green)}
+.e04 .mast h1{font-size:clamp(40px,6vw,82px);line-height:1;letter-spacing:-.03em;margin:18px 0}
+.e04 .mast p{font-size:15px;line-height:1.7;opacity:.9;max-width:520px}
+.e04 .ticker{background:var(--ink);color:#fff;padding:14px 7vw;font:600 10px/1.6 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.e04 .ticker em{color:var(--green);font-style:normal}
+.e04 .lede{text-align:center;padding:66px 7vw 44px}
+.e04 .lede .tag{color:var(--green)}
+.e04 .lede h2{font-size:clamp(24px,3vw,40px);line-height:1.2;max-width:840px;margin:16px auto 0}
+.e04 .lede p{font-size:13px;color:#6d726c;max-width:540px;margin:16px auto 0;line-height:1.7}
+.e04 .slice{display:grid;grid-template-columns:.82fr 1.18fr;border-top:1px solid #d7d3c9;min-height:340px;cursor:pointer}
+.e04 .slice.flip{grid-template-columns:1.18fr .82fr}
+.e04 .slice .txt{padding:34px 5vw;display:flex;flex-direction:column;justify-content:center}
+.e04 .slice .no{font:300 clamp(56px,7vw,96px)/1 'Raleway',sans-serif;color:#c2c7bf;letter-spacing:-.05em}
+.e04 .slice .tag{color:var(--green);margin:16px 0 10px}
+.e04 .slice h3{font-size:clamp(24px,2.8vw,38px);line-height:1.1}
+.e04 .slice p{font-size:13px;color:#676c66;line-height:1.7;margin:12px 0 20px;max-width:400px}
+.e04 .slice .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--green);padding-bottom:6px;align-self:flex-start}
+.e04 .slice .ph{min-height:340px;background-size:cover;background-position:center;transition:filter .3s}
+.e04 .slice:hover .ph{filter:brightness(.94)}
+.e04 .slice.flip .txt{order:2}
+.e04 .slice.flip .ph{order:1}
+.e04 .fullindex{padding:70px 7vw;border-top:1px solid #d7d3c9}
+.e04 .fullindex .tag{color:var(--green)}
+.e04 .fullindex h2{font-size:clamp(24px,3vw,38px);margin:14px 0 26px}
+.e04 .idxgrid{columns:3;column-gap:40px}
+.e04 .idxgrid div{break-inside:avoid;padding:11px 0;border-bottom:1px solid #d7d3c9;font-size:13px;color:#3c4149}
+.e04 .idxgrid b{font:600 11px/1 'Open Sans',sans-serif;color:var(--green);margin-right:12px}
+.e04 .projects{padding:0 7vw 80px}
+.e04 .projects .tag{color:var(--green)}
+.e04 .projects h2{font-size:clamp(24px,3vw,38px);margin:14px 0 26px}
+.e04 .prow{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;border-top:1px solid #d7d3c9;padding:22px 0;cursor:pointer}
+.e04 .prow .ph{height:220px;background-size:cover;background-position:center}
+.e04 .prow h3{font-size:24px}
+.e04 .prow p{font-size:13px;color:#676c66;line-height:1.7;margin:10px 0 14px}
+.e04 .prow .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--green);padding-bottom:6px}
+.e04 .film{min-height:64vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;color:#fff;text-align:center;padding:50px 20px}
+.e04 .film::before{content:"";position:absolute;inset:0;background:rgba(0,23,56,.62)}
+.e04 .film .in{position:relative;z-index:2}
+.e04 .film h2{font-size:clamp(26px,3.4vw,46px)}
+.e04 .film p{font-size:14px;opacity:.85;max-width:520px;margin:14px auto 22px}
+.e04 footer{background:var(--ink);color:#c8d2de;padding:50px 7vw;font-size:12px;line-height:1.9}
+.e04 footer b{color:#fff;letter-spacing:.2em;font-family:'Raleway'}
+
+/* ================= 05 CASE STUDY ================= */
+#v05{--deep:#08192e;--green:#7bb380}
+.e05{background:var(--deep);color:#fff}
+.e05 .nav{position:absolute;top:0;left:0;right:0;z-index:5}
+.e05 .nav .brand,.e05 .nav .links span{color:#fff}
+.e05 .cover{min-height:100vh;display:flex;align-items:flex-end;padding:0 7vw 9vh}
+.e05 .cover::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,12,26,.94),rgba(3,12,26,.2) 72%)}
+.e05 .cover .in{position:relative;z-index:2;max-width:860px}
+.e05 .cover .tag{color:var(--green)}
+.e05 .cover h1{font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.03em;margin:18px 0}
+.e05 .cover p{font-size:15px;opacity:.85;line-height:1.7;max-width:580px}
+.e05 .cue{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green);cursor:pointer;border:1px solid var(--green);padding:13px 20px}
+.e05 .cue:hover{background:var(--green);color:var(--deep)}
+.e05 .facts{display:grid;grid-template-columns:repeat(3,1fr);padding:56px 7vw;border-bottom:1px solid rgba(255,255,255,.14)}
+.e05 .facts div{padding:0 30px;border-left:1px solid rgba(255,255,255,.14)}
+.e05 .facts div:first-child{border-left:0;padding-left:0}
+.e05 .facts b{display:block;font:300 clamp(36px,4vw,54px)/1 'Raleway',sans-serif;color:var(--green)}
+.e05 .facts span{font:600 10px/1.4 'Open Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.e05 .chapter{min-height:92vh;display:flex;align-items:flex-end;padding:0 7vw 8vh}
+.e05 .chapter::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,12,26,.88),rgba(3,12,26,.12) 72%)}
+.e05 .chapter.r{align-items:flex-start;text-align:right;padding-top:16vh}
+.e05 .chapter.r::before{background:linear-gradient(270deg,rgba(3,12,26,.88),rgba(3,12,26,.12) 72%)}
+.e05 .chapter .in{position:relative;z-index:2;max-width:660px}
+.e05 .chapter.r .in{margin-left:auto}
+.e05 .chapter .tag{color:var(--green)}
+.e05 .chapter h2{font-size:clamp(32px,4.4vw,62px);line-height:1.06;margin:16px 0 22px}
+.e05 .chapter .meta{display:flex;gap:10px 22px;flex-wrap:wrap;font:600 10px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+.e05 .chapter.r .meta{justify-content:flex-end}
+.e05 .chapter .meta span{border-left:1px solid var(--green);padding-left:12px}
+.e05 .chapter .lede{font-size:14px;line-height:1.75;opacity:.86;max-width:540px;margin:22px 0 0}
+.e05 .chapter.r .lede{margin-left:auto}
+.e05 .detail{min-height:62vh;display:flex;align-items:center;padding:0 7vw}
+.e05 .detail::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,12,26,.88),rgba(3,12,26,.3) 70%)}
+.e05 .detail.r::before{background:linear-gradient(270deg,rgba(3,12,26,.88),rgba(3,12,26,.3) 70%)}
+.e05 .detail .in{position:relative;z-index:2;max-width:540px}
+.e05 .detail.r .in{margin-left:auto;text-align:right}
+.e05 .detail .tag{color:var(--green)}
+.e05 .detail h3{font-size:clamp(26px,3.2vw,44px);line-height:1.1;margin:14px 0}
+.e05 .detail p{font-size:13px;line-height:1.75;opacity:.82}
+.e05 .film{min-height:80vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:60px 20px;color:#fff}
+.e05 .film::before{content:"";position:absolute;inset:0;background:rgba(3,12,26,.68)}
+.e05 .film .in{position:relative;z-index:2}
+.e05 .film .tag{color:var(--green)}
+.e05 .film h2{font-size:clamp(28px,3.6vw,50px);margin:14px 0}
+.e05 .film p{font-size:14px;opacity:.85;max-width:520px;margin:0 auto 24px;line-height:1.7}
+.e05 footer{padding:56px 7vw;font-size:12px;color:#9aa6b4;line-height:1.9;border-top:1px solid rgba(255,255,255,.12)}
+.e05 footer b{color:#fff;letter-spacing:.2em;font-family:'Raleway'}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:99;background:rgba(4,8,6,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#fff;color:#111;max-width:860px;width:100%}
+.mhead{padding:14px 18px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+.mhead b{font:600 13px/1 'Raleway',sans-serif;letter-spacing:.04em}
+.mhead span{cursor:pointer;font-size:22px;line-height:1}
+.mvid{aspect-ratio:16/9;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative}
+.mvid::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.mvid .play{position:relative;z-index:2}
+.mfoot{padding:12px 18px;font-size:11px;color:#666}
+
+@media(max-width:900px){
+.e01 .pgrid,.e02 .pgrid,.e03 .strip,.e02 .cgrid{grid-template-columns:1fr}
+.e01 .band,.e01 .band.right{padding:0 7vw;justify-content:flex-start}
+.e01 .band::before,.e01 .band.right::before{background:linear-gradient(90deg,rgba(0,23,56,.85),rgba(0,23,56,.2))}
+.switcher .lead{font-size:8px;letter-spacing:.1em}.switcher button{padding:8px 9px;font-size:8px}
+.nav{padding:16px 20px}
+.e04 .slice,.e04 .slice.flip,.e04 .prow{grid-template-columns:1fr}
+.e04 .slice.flip .txt{order:0}.e04 .slice.flip .ph{order:0}
+.e04 .idxgrid{columns:2}
+.e05 .facts{grid-template-columns:1fr;gap:20px}
+.e05 .facts div{border-left:0;padding:0}
+.e05 .chapter.r{text-align:left;padding-top:0;padding-bottom:8vh;align-items:flex-end}
+.e05 .chapter.r::before{background:linear-gradient(90deg,rgba(3,12,26,.88),rgba(3,12,26,.12) 72%)}
+.e05 .chapter.r .in{margin-left:0}.e05 .chapter.r .meta{justify-content:flex-start}.e05 .chapter.r .lede{margin-left:0}
+.e05 .detail.r .in{text-align:left;margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <div class="lead"><b>MICHAEL</b> Website design concepts · Choose a direction to compare</div>
+  <button class="on" data-v="v01">01 Editorial</button>
+  <button data-v="v02">02 Gallery</button>
+  <button data-v="v03">03 Immersive</button>
+  <button data-v="v04">04 Material Index</button>
+  <button data-v="v05">05 Case Study</button>
+</div>
+
+<!-- ==================== 01 EDITORIAL ==================== -->
+<section class="view on e01" id="v01">
+  <div class="bleed hero" style="background-image:url('images/hero-living.jpg')">
+    <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Collections</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
+    <div class="in">
+      <div class="tag">Building materials · China to Australia</div>
+      <h1>Made in China.<br>Built for Australia.</h1>
+      <p>Tiles, stone, joinery, doors, bathrooms and more — specified for residential, apartment and commercial projects across Sydney, Melbourne and Brisbane.</p>
+      <a class="btn" href="#v01-surfaces">Explore the collections</a>
+    </div>
+  </div>
+
+  <div class="statement">
+    <div class="tag">Our promise</div>
+    <h2>Every surface is shown as it would appear in a finished Australian project — with the production evidence one click away.</h2>
+  </div>
+
+  <div class="bleed band" id="v01-surfaces" style="background-image:url('images/tiles-indoor.jpg')">
+    <div class="in"><div class="tag">01 — Surfaces</div><h2>Tiles, stone<br>&amp; joinery.</h2><p>Large-format porcelain, natural stone, mosaics and custom timber joinery — made to spec and installed with precision.</p><span class="open" data-t="Surfaces — tiles, stone &amp; joinery">View collection →</span></div>
+  </div>
+  <div class="bleed band right" style="background-image:url('images/bathtub-stone.jpg')">
+    <div class="in"><div class="tag">02 — Bathroom</div><h2>Bathtubs<br>&amp; sauna.</h2><p>Solid stone and acrylic bathtubs, feature mosaics and crafted sauna rooms for residential and hospitality work.</p><span class="open" data-t="Bathroom — bathtubs &amp; sauna">View collection →</span></div>
+  </div>
+  <div class="bleed band" style="background-image:url('images/entry-door.jpg')">
+    <div class="in"><div class="tag">03 — Doors</div><h2>Doors that<br>make an entrance.</h2><p>Front entry doors and garage doors, shown as their own collection — never an afterthought.</p><span class="open" data-t="Doors">View collection →</span></div>
+  </div>
+  <div class="bleed band right" style="background-image:url('images/lighting.jpg')">
+    <div class="in"><div class="tag">04 — Soft furnishings</div><h2>Lighting<br>&amp; furniture.</h2><p>Designer lighting and indoor-outdoor furniture to finish the space, chosen to sit alongside the surfaces we make.</p><span class="open" data-t="Lighting &amp; furniture">View collection →</span></div>
+  </div>
+
+  <div class="projects">
+    <div class="tag">Our projects</div>
+    <h2>Project examples.</h2>
+    <div class="pgrid">
+      <div class="pcard" data-t="Project — Residential example, Sydney"><div class="ph" style="background-image:url('images/project-residential.jpg')"></div><h3>Residential example, Sydney</h3><span>Stone · Joinery · Tiles</span></div>
+      <div class="pcard" data-t="Project — Apartment example, Melbourne"><div class="ph" style="background-image:url('images/project-apartment.jpg')"></div><h3>Apartment example, Melbourne</h3><span>Doors · Wall panels · Lighting</span></div>
+      <div class="pcard" data-t="Project — Hospitality example, Brisbane"><div class="ph" style="background-image:url('images/project-hotel.jpg')"></div><h3>Hospitality example, Brisbane</h3><span>Bathtubs · Sauna · Furniture</span></div>
+    </div>
+  </div>
+
+  <div class="bleed film" style="background-image:url('images/video-cover.jpg')">
+    <div class="in"><h2>See it made. See it installed.</h2><p>One film on the homepage. Every other clip opens on click — production, site and installation footage shown alongside each finish.</p><div class="play" data-t="Site film">▶</div></div>
+  </div>
+  <footer><b>MICHAEL</b><br>Building materials from China for Australian projects. Enquiries via the contact form.</footer>
+</section>
+
+<!-- ==================== 02 GALLERY ==================== -->
+<section class="view e02" id="v02">
+  <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Collections</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
+  <div class="intro"><div class="tag">Australian projects, made in China</div><h1>Good materials,<br>clearly presented.</h1><p>A working catalogue for builders, designers and developers. Find the surface, see the finished result, then open the making-of footage.</p></div>
+  <div class="lead" style="background-image:url('images/mosaic.jpg')"></div>
+
+  <div class="collections">
+    <div class="tag">Collections</div>
+    <h2>Sixteen product lines.</h2>
+    <div class="cgrid">
+      <div class="citem" data-t="Tiles — indoor"><div class="ph" style="background-image:url('images/tiles-indoor.jpg')"></div><h3>Tiles — Indoor</h3><p>Ranges &amp; formats</p></div>
+      <div class="citem" data-t="Tiles — outdoor"><div class="ph" style="background-image:url('images/tiles-outdoor.jpg')"></div><h3>Tiles — Outdoor</h3><p>Ranges &amp; formats</p></div>
+      <div class="citem" data-t="Tiles — mosaic"><div class="ph" style="background-image:url('images/mosaic.jpg')"></div><h3>Tiles — Mosaic</h3><p>Ranges &amp; formats</p></div>
+      <div class="citem" data-t="Stone"><div class="ph" style="background-image:url('images/stone.jpg')"></div><h3>Stone</h3><p>Natural &amp; engineered</p></div>
+      <div class="citem" data-t="Joinery"><div class="ph" style="background-image:url('images/joinery.jpg')"></div><h3>Joinery</h3><p>Custom fitted cabinetry</p></div>
+      <div class="citem" data-t="Thomi Wall Panel"><div class="ph" style="background-image:url('images/thomi-panel.jpg')"></div><h3>Thomi Wall Panel</h3><p>Decorative feature panels</p></div>
+      <div class="citem" data-t="Internal Wall Panel"><div class="ph" style="background-image:url('images/interior-panel.jpg')"></div><h3>Internal Wall Panel</h3><p>Interior linings</p></div>
+      <div class="citem" data-t="Bathtubs — stone"><div class="ph" style="background-image:url('images/bathtub-stone.jpg')"></div><h3>Bathtubs — Stone</h3><p>Stone &amp; acrylic</p></div>
+      <div class="citem" data-t="Bathtubs — acrylic"><div class="ph" style="background-image:url('images/bathtub-acrylic.jpg')"></div><h3>Bathtubs — Acrylic</h3><p>Stone &amp; acrylic</p></div>
+      <div class="citem" data-t="Sauna"><div class="ph" style="background-image:url('images/sauna.jpg')"></div><h3>Sauna</h3><p>Residential &amp; commercial</p></div>
+      <div class="citem" data-t="Front entry doors"><div class="ph" style="background-image:url('images/entry-door.jpg')"></div><h3>Front Entry Doors</h3><p>Including smart doors</p></div>
+      <div class="citem" data-t="Garage door"><div class="ph" style="background-image:url('images/garage-door.jpg')"></div><h3>Garage Door</h3><p>Residential &amp; commercial</p></div>
+      <div class="citem" data-t="Aluminium screens"><div class="ph" style="background-image:url('images/aluminium-screen.jpg')"></div><h3>Aluminium Screens</h3><p>Screens &amp; pergolas</p></div>
+      <div class="citem" data-t="Aluminium pergola"><div class="ph" style="background-image:url('images/aluminium-pergola.jpg')"></div><h3>Aluminium Pergola</h3><p>Screens &amp; pergolas</p></div>
+      <div class="citem" data-t="Lighting"><div class="ph" style="background-image:url('images/lighting.jpg')"></div><h3>Lighting</h3><p>Interior &amp; exterior</p></div>
+      <div class="citem" data-t="Furniture"><div class="ph" style="background-image:url('images/furniture.jpg')"></div><h3>Furniture</h3><p>Indoor &amp; outdoor</p></div>
+    </div>
+  </div>
+
+  <div class="collections" style="padding-top:0">
+    <div class="tag">Our projects</div>
+    <h2>Project examples.</h2>
+  </div>
+  <div class="pgrid">
+    <div class="pcard" data-t="Project — Residential example, Sydney"><div class="ph" style="background-image:url('images/project-residential.jpg')"></div><h3>Residential example, Sydney</h3><span>Stone · Joinery · Tiles</span></div>
+    <div class="pcard" data-t="Project — Apartment example, Melbourne"><div class="ph" style="background-image:url('images/project-apartment.jpg')"></div><h3>Apartment example, Melbourne</h3><span>Doors · Wall panels · Lighting</span></div>
+    <div class="pcard" data-t="Project — Hospitality example, Brisbane"><div class="ph" style="background-image:url('images/project-hotel.jpg')"></div><h3>Hospitality example, Brisbane</h3><span>Bathtubs · Sauna · Furniture</span></div>
+  </div>
+
+  <div class="film" style="background-image:url('images/video-cover.jpg')"><div class="in"><h2>Behind every finish</h2><div class="play" data-t="Site film">▶</div></div></div>
+  <footer><b>MICHAEL</b><br>Building materials from China for Australian projects. Enquiries via the contact form.</footer>
+</section>
+
+<!-- ==================== 03 IMMERSIVE ==================== -->
+<section class="view e03" id="v03">
+  <div class="bleed scene" style="background-image:url('images/hero-living.jpg')">
+    <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Collections</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
+    <div class="in"><div class="tag">Made in China · Built for Australia</div><h1>First, the finished result.</h1><p>Then open any surface to see the people and machines behind it.</p><div class="cue" data-t="Open the showroom">Open the showroom →</div></div>
+  </div>
+  <div class="bleed scene" style="background-image:url('images/tiles-indoor.jpg')">
+    <div class="in"><div class="tag">Surfaces</div><h2>Tiles, stone &amp; joinery.</h2><p>Tap a point to watch the line that made it.</p></div>
+    <div class="hot h1" data-t="Tile line — production footage">▶</div>
+    <div class="hot h2" data-t="Stone processing — production footage">▶</div>
+  </div>
+  <div class="bleed scene" style="background-image:url('images/bathtub-stone.jpg')">
+    <div class="in"><div class="tag">Bathroom</div><h2>Bathtubs &amp; sauna.</h2><p>Solid stone, acrylic, mosaics — shown as installed in an Australian setting.</p></div>
+    <div class="hot h3" data-t="Installation — site footage">▶</div>
+  </div>
+  <div class="strip">
+    <div class="cell" data-t="Project — Residential example, Sydney" style="background-image:url('images/project-residential.jpg')"><span>Residential · Sydney</span></div>
+    <div class="cell" data-t="Project — Apartment example, Melbourne" style="background-image:url('images/project-apartment.jpg')"><span>Apartment · Melbourne</span></div>
+    <div class="cell" data-t="Project — Hospitality example, Brisbane" style="background-image:url('images/project-hotel.jpg')"><span>Hospitality · Brisbane</span></div>
+  </div>
+  <div class="bleed film scene" style="background-image:url('images/workshop.jpg');min-height:80vh">
+    <div class="in"><div class="tag">The factory</div><h2>Now see how it was made.</h2><p>Production, quality check, loading, site and installation — all shown in the film.</p><div class="cue" data-t="Factory film">▶ Watch the film</div></div>
+  </div>
+  <footer><b>MICHAEL</b><br>Building materials from China for Australian projects. Enquiries via the contact form.</footer>
+</section>
+
+
+<!-- ==================== 04 MATERIAL INDEX ==================== -->
+<section class="view e04" id="v04">
+  <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Index</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
+  <div class="bleed mast" style="background-image:url('images/hero-living.jpg')">
+    <div class="in"><div class="tag">Materials from China · Built for Australia</div><h1>Everything,<br>by number.</h1><p>Sixteen material lines, one indexed collection. Every entry shows a finished surface — open any one to see how it would be made.</p></div>
+  </div>
+  <div class="ticker">01 — 16&nbsp;&nbsp;/&nbsp;&nbsp;TILES · STONE · JOINERY · WALL PANELS · BATHTUBS · SAUNA · DOORS · SCREENS · PERGOLAS · LIGHTING · FURNITURE&nbsp;&nbsp;<em>/ CHINA TO AUSTRALIA</em></div>
+  <div class="lede"><div class="tag">The collection</div><h2>Specify by material. Verify by project.</h2><p>A quiet index for builders and designers who need to find the right surface fast — then see proof it was made properly.</p></div>
+
+  <div class="slice" data-t="Tiles — indoor &amp; outdoor"><div class="txt"><div class="no">01</div><div class="tag">Surfaces</div><h3>Tiles — indoor &amp; outdoor</h3><p>Large-format porcelain, mosaics and stone-look finishes for floors, walls and facades.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/tiles-indoor.jpg')"></div></div>
+  <div class="slice flip" data-t="Natural stone"><div class="txt"><div class="no">04</div><div class="tag">Surfaces</div><h3>Natural stone</h3><p>Benchtops, feature walls and solid surfaces, cut and finished to specification.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/stone.jpg')"></div></div>
+  <div class="slice" data-t="Custom joinery"><div class="txt"><div class="no">05</div><div class="tag">Joinery</div><h3>Custom fitted joinery</h3><p>Cabinetry, shelving and wall-to-wall fit-outs made from shop drawings, not a catalogue.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/joinery.jpg')"></div></div>
+  <div class="slice flip" data-t="Bathroom — bathtubs &amp; sauna"><div class="txt"><div class="no">08</div><div class="tag">Bathroom</div><h3>Bathtubs &amp; sauna</h3><p>Solid stone and acrylic tubs, feature mosaics and crafted sauna rooms.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/bathtub-stone.jpg')"></div></div>
+  <div class="slice" data-t="Doors — entry &amp; garage"><div class="txt"><div class="no">10</div><div class="tag">Doors</div><h3>Entry &amp; garage doors</h3><p>A separate collection of front entry doors and garage doors — never an afterthought.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/entry-door.jpg')"></div></div>
+  <div class="slice flip" data-t="Lighting &amp; furniture"><div class="txt"><div class="no">15</div><div class="tag">Finishes</div><h3>Lighting &amp; furniture</h3><p>The final layer: designer lighting and indoor-outdoor furniture to finish the space.</p><span class="open">Open the record →</span></div><div class="ph" style="background-image:url('images/lighting.jpg')"></div></div>
+
+  <div class="fullindex">
+    <div class="tag">Full index</div><h2>All sixteen lines.</h2>
+    <div class="idxgrid">
+      <div><b>01</b>Tiles — indoor</div><div><b>02</b>Tiles — outdoor</div><div><b>03</b>Tiles — mosaic</div>
+      <div><b>04</b>Stone</div><div><b>05</b>Joinery</div><div><b>06</b>Thomi Wall Panel</div>
+      <div><b>07</b>Internal Wall Panel</div><div><b>08</b>Bathtubs — stone</div><div><b>09</b>Bathtubs — acrylic</div>
+      <div><b>10</b>Entry doors</div><div><b>11</b>Garage doors</div><div><b>12</b>Aluminium screens</div>
+      <div><b>13</b>Aluminium pergola</div><div><b>14</b>Sauna</div><div><b>15</b>Lighting</div>
+      <div><b>16</b>Furniture</div>
+    </div>
+  </div>
+
+  <div class="projects">
+    <div class="tag">Our projects</div><h2>Project examples.</h2>
+    <div class="prow" data-t="Project — Residential example, Sydney"><div class="ph" style="background-image:url('images/project-residential.jpg')"></div><div><h3>Residential example, Sydney</h3><p>Stone, joinery and large-format tiles shown in a residential setting.</p><span class="open">Open the project →</span></div></div>
+    <div class="prow" data-t="Project — Apartment example, Melbourne"><div class="ph" style="background-image:url('images/project-apartment.jpg')"></div><div><h3>Apartment example, Melbourne</h3><p>Doors, wall panels and lighting shown across a multi-unit development.</p><span class="open">Open the project →</span></div></div>
+    <div class="prow" data-t="Project — Hospitality example, Brisbane"><div class="ph" style="background-image:url('images/project-hotel.jpg')"></div><div><h3>Hospitality example, Brisbane</h3><p>Bathtubs, sauna and furniture for a boutique hospitality fit-out.</p><span class="open">Open the project →</span></div></div>
+  </div>
+
+  <div class="bleed film" style="background-image:url('images/video-cover.jpg')"><div class="in"><h2>See it made. See it installed.</h2><p>One film on the homepage. Every other clip opens on click — production, site and installation footage shown alongside each finish.</p><div class="play" data-t="Site film">▶</div></div></div>
+  <footer><b>MICHAEL</b><br>Building materials from China for Australian projects. Enquiries via the contact form.</footer>
+</section>
+
+<!-- ==================== 05 CASE STUDY ==================== -->
+<section class="view e05" id="v05">
+  <div class="bleed cover" style="background-image:url('images/project-residential.jpg')">
+    <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Work</span><span>Materials</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
+    <div class="in"><div class="tag">Presentation concept · Australia</div><h1>Your projects,<br>presented properly.</h1><p>A concept for showing finished work: the result first, then the production and installation footage behind it. Project imagery is illustrative.</p><div class="cue" data-t="Project index">See the approach →</div></div>
+  </div>
+  <div class="facts"><div><b>03</b><span>Project examples</span></div><div><b>16</b><span>Material lines</span></div><div><b>03</b><span>City settings</span></div></div>
+
+  <div class="bleed chapter" style="background-image:url('images/project-residential.jpg')">
+    <div class="in"><div class="tag">Example 01 — Residential</div><h2>A Sydney home,<br>shown in stone and timber.</h2><div class="meta"><span>Location · Sydney</span><span>Scope · Stone, joinery, tiles</span><span>Status · Illustrative</span></div><p class="lede">Natural stone floors, custom fitted joinery and large-format tiles — the kind of finish supplied from China for a Sydney project.</p><div class="cue" data-t="Project — Residential example, Sydney">See the making →</div></div>
+  </div>
+  <div class="bleed detail" style="background-image:url('images/tiles-indoor.jpg')"><div class="in"><div class="tag">Material detail</div><h3>Surfaces that hold up in real homes.</h3><p>Porcelain, stone and joinery specified together, so the finishes actually meet cleanly on site.</p></div></div>
+
+  <div class="bleed chapter r" style="background-image:url('images/project-apartment.jpg')">
+    <div class="in"><div class="tag">Example 02 — Apartment</div><h2>A Melbourne development,<br>unit after unit.</h2><div class="meta"><span>Location · Melbourne</span><span>Scope · Doors, wall panels, lighting</span><span>Status · Illustrative</span></div><p class="lede">Repeatable specification at scale: entry doors, internal wall panels and lighting shown across a multi-unit development.</p><div class="cue" data-t="Project — Apartment example, Melbourne">See the making →</div></div>
+  </div>
+  <div class="bleed detail r" style="background-image:url('images/interior-panel.jpg')"><div class="in"><div class="tag">Material detail</div><h3>One system, every apartment.</h3><p>Wall linings and doors made to the same details, so installation stays quick and consistent across the whole building.</p></div></div>
+
+  <div class="bleed chapter" style="background-image:url('images/project-hotel.jpg')">
+    <div class="in"><div class="tag">Example 03 — Hospitality</div><h2>A Brisbane suite,<br>shown for heavy use.</h2><div class="meta"><span>Location · Brisbane</span><span>Scope · Bathtubs, sauna, furniture</span><span>Status · Illustrative</span></div><p class="lede">A stone bath, feature mosaics, a crafted sauna and furniture selected for a boutique hospitality setting.</p><div class="cue" data-t="Project — Hospitality example, Brisbane">See the making →</div></div>
+  </div>
+  <div class="bleed detail" style="background-image:url('images/sauna.jpg')"><div class="in"><div class="tag">Material detail</div><h3>Built to be used, not just photographed.</h3><p>Each finish is shown at its finished scale, with the production story opened on click.</p></div></div>
+
+  <div class="bleed film" style="background-image:url('images/workshop.jpg')"><div class="in"><div class="tag">The factory</div><h2>Now see how it was made.</h2><p>Production, quality check, loading, site and installation — all shown in the film.</p><div class="play" data-t="Factory film">▶</div></div></div>
+  <footer><b>MICHAEL</b><br>Building materials from China for Australian projects. Enquiries via the contact form.</footer>
+</section>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mhead"><b id="mtitle">Collection</b><span onclick="closeM()">×</span></div>
+    <div class="mvid" style="background-image:url('images/video-cover.jpg')"><div class="play">▶</div></div>
+    <div class="mfoot">In the finished site, each finished image opens to real making-and-installing footage. On-site sound only.</div>
+  </div>
+</div>
+
+<script>
+function show(v){
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id===v)});
+  document.querySelectorAll('.switcher button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.switcher button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v)})});
+document.querySelectorAll('[data-t]').forEach(function(c){c.addEventListener('click',function(){document.getElementById('mtitle').textContent=c.dataset.t;document.getElementById('modal').classList.add('on')})});
+function closeM(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeM()});
+</script>
+</body>
+</html>

@@ -107,55 +107,61 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e02 footer b{color:var(--ink);letter-spacing:.2em;font-family:'Raleway'}
 
 /* ================= 04 MATERIAL INDEX ================= */
-#v04{--ink:#001738;--paper:#eeece7;--green:#7bb380}
+#v04{--ink:#2f251d;--paper:#f7f2e9;--clay:#b4603d;--line:#ddd0bc}
 .e04{background:var(--paper);color:var(--ink)}
-.e04 .nav{border-bottom:1px solid #d7d3c9}
+.e04 .nav{border-bottom:1px solid #ddd0bc}
 .e04 .nav .brand,.e04 .nav .links span{color:var(--ink)}
-.e04 .mast{min-height:66vh;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:8vh 7vw;color:var(--ink)}
-.e04 .mast .in{max-width:620px}
-.e04 .mast .tag{color:var(--green)}
-.e04 .mast h1{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;margin:18px 0}
-.e04 .mast p{font-size:15px;line-height:1.7;color:#5c6260;max-width:520px}
-.e04 .mast .ph{height:52vh;background-size:cover;background-position:center}
+.e04 .mast{min-height:74vh;display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;padding:9vh 7vw;color:var(--ink)}
+.e04 .mast .in{max-width:640px}
+.e04 .mast .tag{color:var(--clay)}
+.e04 .mast h1{font-size:clamp(46px,6vw,88px);line-height:.98;letter-spacing:-.04em;margin:20px 0}
+.e04 .mast p{font-size:15px;line-height:1.75;color:#6b6055;max-width:500px}
+.e04 .mast .cat{border:1px solid var(--line);background:rgba(255,255,255,.5)}
+.e04 .mast .cat .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font:600 10px/1 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+.e04 .mast .cat .row{display:flex;align-items:baseline;gap:16px;padding:11px 20px;border-bottom:1px solid var(--line)}
+.e04 .mast .cat .row b{font:300 21px/1 'Raleway',sans-serif;color:var(--clay);min-width:26px}
+.e04 .mast .cat .row span{font-size:13px;color:var(--ink)}
+.e04 .mast .cat .row i{margin-left:auto;font-style:normal;color:var(--clay)}
+.e04 .mast .cat .ft{padding:14px 20px;font:600 10px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a7d6f}
 .e04 .ticker{background:var(--ink);color:#fff;padding:14px 7vw;font:600 10px/1.6 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.e04 .ticker em{color:var(--green);font-style:normal}
+.e04 .ticker em{color:var(--clay);font-style:normal}
 .e04 .lede{text-align:center;padding:66px 7vw 44px}
-.e04 .lede .tag{color:var(--green)}
+.e04 .lede .tag{color:var(--clay)}
 .e04 .lede h2{font-size:clamp(24px,3vw,40px);line-height:1.2;max-width:840px;margin:16px auto 0}
-.e04 .lede p{font-size:13px;color:#6d726c;max-width:540px;margin:16px auto 0;line-height:1.7}
-.e04 .slice{display:grid;grid-template-columns:.82fr 1.18fr;border-top:1px solid #d7d3c9;min-height:340px;cursor:pointer}
+.e04 .lede p{font-size:13px;color:#7a6f63;max-width:540px;margin:16px auto 0;line-height:1.7}
+.e04 .slice{display:grid;grid-template-columns:.82fr 1.18fr;border-top:1px solid #ddd0bc;min-height:340px;cursor:pointer}
 .e04 .slice.flip{grid-template-columns:1.18fr .82fr}
 .e04 .slice .txt{padding:34px 5vw;display:flex;flex-direction:column;justify-content:center}
-.e04 .slice .no{font:300 clamp(56px,7vw,96px)/1 'Raleway',sans-serif;color:#c2c7bf;letter-spacing:-.05em}
-.e04 .slice .tag{color:var(--green);margin:16px 0 10px}
+.e04 .slice .no{font:300 clamp(56px,7vw,96px)/1 'Raleway',sans-serif;color:#d4c3ae;letter-spacing:-.05em}
+.e04 .slice .tag{color:var(--clay);margin:16px 0 10px}
 .e04 .slice h3{font-size:clamp(24px,2.8vw,38px);line-height:1.1}
-.e04 .slice p{font-size:13px;color:#676c66;line-height:1.7;margin:12px 0 20px;max-width:400px}
-.e04 .slice .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--green);padding-bottom:6px;align-self:flex-start}
+.e04 .slice p{font-size:13px;color:#6b6055;line-height:1.7;margin:12px 0 20px;max-width:400px}
+.e04 .slice .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:6px;align-self:flex-start}
 .e04 .slice .ph{min-height:340px;background-size:cover;background-position:center;transition:filter .3s}
 .e04 .slice:hover .ph{filter:brightness(.94)}
 .e04 .slice.flip .txt{order:2}
 .e04 .slice.flip .ph{order:1}
-.e04 .fullindex{padding:70px 7vw;border-top:1px solid #d7d3c9}
-.e04 .fullindex .tag{color:var(--green)}
+.e04 .fullindex{padding:70px 7vw;border-top:1px solid #ddd0bc}
+.e04 .fullindex .tag{color:var(--clay)}
 .e04 .fullindex h2{font-size:clamp(24px,3vw,38px);margin:14px 0 26px}
 .e04 .idxgrid{columns:3;column-gap:40px}
-.e04 .idxgrid div{break-inside:avoid;padding:11px 0;border-bottom:1px solid #d7d3c9;font-size:13px;color:#3c4149}
-.e04 .idxgrid b{font:600 11px/1 'Open Sans',sans-serif;color:var(--green);margin-right:12px}
+.e04 .idxgrid div{break-inside:avoid;padding:11px 0;border-bottom:1px solid #ddd0bc;font-size:13px;color:#4a4038}
+.e04 .idxgrid b{font:600 11px/1 'Open Sans',sans-serif;color:var(--clay);margin-right:12px}
 .e04 .projects{padding:0 7vw 80px}
-.e04 .projects .tag{color:var(--green)}
+.e04 .projects .tag{color:var(--clay)}
 .e04 .projects h2{font-size:clamp(24px,3vw,38px);margin:14px 0 26px}
 .e04 .plist{display:grid;grid-template-columns:repeat(2,1fr);column-gap:40px}
-.e04 .prow{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border-top:1px solid #d7d3c9;padding:20px 0;cursor:pointer}
+.e04 .prow{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;border-top:1px solid #ddd0bc;padding:20px 0;cursor:pointer}
 .e04 .prow .ph{height:150px;background-size:cover;background-position:center}
 .e04 .prow h3{font-size:20px}
-.e04 .prow p{font-size:12px;color:#676c66;line-height:1.7;margin:10px 0 14px}
-.e04 .prow .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--green);padding-bottom:6px}
+.e04 .prow p{font-size:12px;color:#6b6055;line-height:1.7;margin:10px 0 14px}
+.e04 .prow .open{font:600 11px/1 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:6px}
 .e04 .film{min-height:64vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;color:#fff;text-align:center;padding:50px 20px}
-.e04 .film::before{content:"";position:absolute;inset:0;background:rgba(0,23,56,.62)}
+.e04 .film::before{content:"";position:absolute;inset:0;background:rgba(47,37,29,.68)}
 .e04 .film .in{position:relative;z-index:2}
 .e04 .film h2{font-size:clamp(26px,3.4vw,46px)}
 .e04 .film p{font-size:14px;opacity:.85;max-width:520px;margin:14px auto 22px}
-.e04 footer{background:var(--ink);color:#c8d2de;padding:50px 7vw;font-size:12px;line-height:1.9}
+.e04 footer{background:var(--ink);color:#d8cabb;padding:50px 7vw;font-size:12px;line-height:1.9}
 .e04 footer b{color:#fff;letter-spacing:.2em;font-family:'Raleway'}
 
 @media(max-width:900px){
@@ -167,7 +173,6 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04 .slice,.e04 .slice.flip,.e04 .prow{grid-template-columns:1fr}
 .e04 .slice.flip .txt{order:0}.e04 .slice.flip .ph{order:0}
 .e04 .mast{grid-template-columns:1fr;gap:36px}
-.e04 .mast .ph{height:38vh}
 .e04 .plist{grid-template-columns:1fr}
 .e04 .idxgrid{columns:2}
 }
@@ -183,6 +188,7 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .hdot:hover{transform:scale(1.08)}
 .hdot.sm{width:28px;height:28px;font-size:11px;border-width:2px}
 .hdot.sm::after{inset:-7px}
+.e04 .play:hover{background:var(--clay);border-color:var(--clay);color:#fff}
 /* 01 播放点 — 适配方案01深蓝+绿静奢调性，替代沿用来的橙色点 */
 .e01 .hdot{width:46px;height:46px;font-size:17px;background:rgba(0,23,56,.82);border:2px solid rgba(255,255,255,.92);box-shadow:0 2px 14px rgba(0,23,56,.35)}
 .e01 .hdot::after{border-color:rgba(255,255,255,.5);inset:-9px}
@@ -335,7 +341,16 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
   <div class="nav"><div class="brand">MICHAEL</div><div class="links"><span>Index</span><span>Projects</span><span>Photos</span><span>Videos</span><span>About</span><span>Contact</span></div></div>
   <div class="mast">
     <div class="in"><div class="tag">Materials from China · Built for Australia</div><h1>Everything,<br>by number.</h1><p>Sixteen material lines, one indexed collection. Every entry shows a finished surface — open any one to see how it would be made.</p></div>
-    <div class="ph bi-stone" ></div>
+    <div class="cat">
+      <div class="hd"><b>The index</b><span>Sixteen lines</span></div>
+      <div class="row"><b>01</b><span>Tiles — indoor &amp; outdoor</span><i>→</i></div>
+      <div class="row"><b>04</b><span>Natural stone</span><i>→</i></div>
+      <div class="row"><b>05</b><span>Custom fitted joinery</span><i>→</i></div>
+      <div class="row"><b>08</b><span>Bathtubs &amp; sauna</span><i>→</i></div>
+      <div class="row"><b>10</b><span>Entry &amp; garage doors</span><i>→</i></div>
+      <div class="row"><b>15</b><span>Lighting &amp; furniture</span><i>→</i></div>
+      <div class="ft">Full index — sixteen lines ↓</div>
+    </div>
   </div>
   <div class="facts">
     <div><b>06</b><span>Project examples</span></div>

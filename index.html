@@ -111,20 +111,26 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04{background:var(--paper);color:var(--ink)}
 .e04 .nav{border-bottom:1px solid #ddd0bc}
 .e04 .nav .brand,.e04 .nav .links span{color:var(--ink)}
-.e04 .mast{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9vh 7vw;color:var(--ink);overflow:hidden}
-.e04 .mast .hbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.06;filter:grayscale(.5)}
-.e04 .mast .top{position:relative;z-index:2;display:grid;grid-template-columns:1fr .42fr;gap:5vw;align-items:end;margin-bottom:5vh}
-.e04 .mast .in{max-width:660px}
+.e04 .mast{position:relative;min-height:calc(100vh - 136px);display:flex;flex-direction:column;justify-content:center;padding:8vh 7vw 4vh;color:var(--ink);overflow:hidden}
+.e04 .mast .hbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.035;filter:grayscale(.35)}
+.e04 .mast .top{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:5vw;align-items:center}
+.e04 .mast .in{max-width:720px}
 .e04 .mast .tag{color:var(--clay)}
-.e04 .mast h1{font-size:clamp(48px,6.6vw,98px);line-height:.92;letter-spacing:-.055em;margin:20px 0}
-.e04 .mast p{font-size:15px;line-height:1.75;color:#6b6055;max-width:520px}
-.e04 .mast .vimg{height:300px;background-size:cover;background-position:center;border:1px solid var(--line)}
-.e04 .numwall{position:relative;z-index:2;display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.e04 .numwall .n{background:var(--paper);padding:15px 12px 13px;min-height:112px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:space-between}
-.e04 .numwall .n b{font:300 clamp(26px,2.6vw,40px)/1 'Raleway',sans-serif;color:var(--clay);letter-spacing:-.04em}
-.e04 .numwall .n span{font:600 9px/1.35 'Open Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-top:9px}
-.e04 .numwall .n:hover{background:var(--clay)}
-.e04 .numwall .n:hover b,.e04 .numwall .n:hover span{color:#fff}
+.e04 .mast h1{font-size:clamp(52px,6.4vw,96px);line-height:.96;letter-spacing:-.055em;margin:20px 0 22px}
+.e04 .mast p{font-size:15px;line-height:1.8;color:#6b6055;max-width:520px}
+.e04 .mast .cue{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font:600 10px/1 'Open Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.e04 .mast .cue::before{content:"";width:44px;height:1px;background:var(--clay)}
+.e04 .mast .vimg{position:relative;height:min(56vh,520px);background-size:cover;background-position:center 45%;box-shadow:0 24px 60px rgba(47,37,29,.1)}
+.e04 .mast .vimg::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(47,37,29,.58))}
+.e04 .mast .vimg .cap{position:absolute;z-index:2;left:26px;bottom:24px;color:#fff}
+.e04 .mast .vimg .cap b{display:block;font:300 32px/1 'Raleway',sans-serif;letter-spacing:-.03em}
+.e04 .mast .vimg .cap span{display:block;margin-top:8px;font:600 9px/1.4 'Open Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.e04 .indexline{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin-top:4vh;border-top:1px solid var(--line)}
+.e04 .indexline .g{padding:24px 26px 4px 0;cursor:pointer;transition:.2s}
+.e04 .indexline .g:hover{color:var(--clay)}
+.e04 .indexline .g b{display:block;font:300 clamp(28px,3vw,42px)/1 'Raleway',sans-serif;color:var(--clay);letter-spacing:-.04em}
+.e04 .indexline .g span{display:block;margin-top:10px;font:600 10px/1.4 'Open Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.e04 .indexline .g small{display:block;margin-top:4px;font:400 11px/1.5 'Open Sans',sans-serif;color:#8a7d70}
 .e04 .ticker{background:var(--ink);color:#fff;padding:14px 7vw;font:600 10px/1.6 'Open Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .e04 .ticker em{color:var(--clay);font-style:normal}
 .e04 .lede{text-align:center;padding:66px 7vw 44px}
@@ -176,7 +182,7 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
 .e04 .slice.flip .txt{order:0}.e04 .slice.flip .ph{order:0}
 .e04 .mast .top{grid-template-columns:1fr;gap:24px}
 .e04 .mast .vimg{display:none}
-.e04 .numwall{grid-template-columns:repeat(4,1fr)}
+.e04 .indexline{grid-template-columns:repeat(2,1fr)}.e04 .mast .vimg{height:420px}
 .e04 .plist{grid-template-columns:1fr}
 .e04 .idxgrid{columns:2}
 }
@@ -346,26 +352,14 @@ h1,h2,h3{font-family:'Raleway','Helvetica Neue',Arial,sans-serif;font-weight:500
   <div class="mast">
     <div class="hbg bi-hero-living"></div>
     <div class="top">
-    <div class="in"><div class="tag">Materials from China · Built for Australia</div><h1>Everything,<br>by number.</h1><p>Sixteen material lines, one indexed collection. Every entry shows a finished surface — open any one to see how it would be made.</p></div>
-    <div class="vimg bi-stone"></div>
+    <div class="in"><div class="tag">Materials from China · Built for Australia</div><h1>Everything,<br>by number.</h1><p>Sixteen material lines, one indexed collection. Every entry shows a finished surface — open any one to see how it would be made.</p><div class="cue">Four families · sixteen lines</div></div>
+    <div class="vimg bi-stone"><div class="cap"><b>04 / Natural stone</b><span>Cut · finished · installed</span></div></div>
     </div>
-    <div class="numwall">
-      <div class="n" data-t="Tiles — indoor"><b>01</b><span>Tiles — indoor</span></div>
-      <div class="n" data-t="Tiles — outdoor"><b>02</b><span>Tiles — outdoor</span></div>
-      <div class="n" data-t="Tiles — mosaic"><b>03</b><span>Tiles — mosaic</span></div>
-      <div class="n" data-t="Stone"><b>04</b><span>Stone</span></div>
-      <div class="n" data-t="Joinery"><b>05</b><span>Joinery</span></div>
-      <div class="n" data-t="Thomi wall panel"><b>06</b><span>Thomi wall panel</span></div>
-      <div class="n" data-t="Internal wall panel"><b>07</b><span>Internal wall panel</span></div>
-      <div class="n" data-t="Bathtubs — stone"><b>08</b><span>Bathtubs — stone</span></div>
-      <div class="n" data-t="Bathtubs — acrylic"><b>09</b><span>Bathtubs — acrylic</span></div>
-      <div class="n" data-t="Entry doors"><b>10</b><span>Entry doors</span></div>
-      <div class="n" data-t="Garage doors"><b>11</b><span>Garage doors</span></div>
-      <div class="n" data-t="Aluminium screens"><b>12</b><span>Aluminium screens</span></div>
-      <div class="n" data-t="Aluminium pergola"><b>13</b><span>Aluminium pergola</span></div>
-      <div class="n" data-t="Sauna"><b>14</b><span>Sauna</span></div>
-      <div class="n" data-t="Lighting"><b>15</b><span>Lighting</span></div>
-      <div class="n" data-t="Furniture"><b>16</b><span>Furniture</span></div>
+    <div class="indexline">
+      <div class="g" data-t="Tiles — indoor / outdoor / mosaic"><b>01—03</b><span>Tiles</span><small>Indoor · outdoor · mosaic</small></div>
+      <div class="g" data-t="Stone · Joinery · Wall panels"><b>04—07</b><span>Surfaces &amp; joinery</span><small>Stone · fitted joinery · panels</small></div>
+      <div class="g" data-t="Bathtubs · Sauna"><b>08—09 / 14</b><span>Bathroom &amp; wellness</span><small>Stone tubs · acrylic · sauna</small></div>
+      <div class="g" data-t="Doors · Screens · Pergolas · Lighting · Furniture"><b>10—13 / 15—16</b><span>Doors &amp; finishes</span><small>Doors · screens · lighting · furniture</small></div>
     </div>
   </div>
   <div class="facts">
